@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sara Kanj's Website ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0d0d0d;
+  color: white;
+  text-align: center;
+  margin-top: 80px;
+  overflow-x: hidden;
+}
+
+.arabic {
+  direction: rtl;
+  text-align: center;
+}
+
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.glow {
+  animation: glow 2s infinite alternate;
+  font-size: 48px;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff4b5c; }
+  to { text-shadow: 0 0 30px #ff7eb3; }
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #ff4b5c;
+  color: white;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.chat {
+  max-width: 400px;
+  margin: 20px auto;
+  height: 400px;
+  overflow-y: auto;
+  background: #1a1a1a;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.bubble {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 15px;
+  background: #333;
+}
+
+.hidden { display: none; }
+
+.follow-heart {
+  position: fixed;
+  pointer-events: none;
+  animation: fade 1s forwards;
+}
+@keyframes fade {
+  to { transform: translateY(-20px); opacity: 0; }
+}
+
+.explode {
+  position: fixed;
+  font-size: 25px;
+  animation: boom 1s forwards;
+}
+@keyframes boom {
+  to { transform: translateY(-150px) scale(2); opacity: 0; }
+}
+
+.memory {
+  background: #222;
+  padding: 10px;
+  margin: 10px auto;
+  border-radius: 10px;
+  width: 80%;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<h1 class="glow">Hayati 😽❤️</h1>
+
+<p class="arabic">إلى أقوى، وأذكى، وأجمل، وأكثر فتاة كاريزمية قابلتها في حياتي...</p>
+<p class="arabic">أتمنى أن يجلب لك هذا نفس الفرح الذي تجلبينه إلى حياتي دائمًا ❤️</p>
+
+<button onclick="startExperience()">Open Message 💌</button>
+<button onclick="surprise()">Do NOT click 👀</button>
+<button onclick="showNotes()">Open When 💌</button>
+
+<p id="timer"></p>
+<p id="metTimer"></p>
+
+<div id="chat" class="hidden chat"></div>
+
+<div id="question" class="hidden">
+  <p id="questionText" dir="ltr">Did I do good baby? ❤️</p>
+  <button onclick="yes()">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+</div>
+
+<div id="memories" class="hidden">
+  <h2>Our Memories 💞</h2>
+  <div id="memoryList"></div>
+</div>
+
+<div id="notes" class="hidden">
+  <h2>Open When... 💌</h2>
+  <button onclick="openNote('sad')">You're Sad 😢</button>
+  <button onclick="openNote('miss')">You Miss Me 🥺</button>
+  <button onclick="openNote('happy')">You're Happy 😊</button>
+  <button onclick="openNote('angry')">You're Mad 😡</button>
+  <button onclick="openNote('tired')">You're Tired 😴</button>
+  <p id="noteText"></p>
+</div>
+
+<audio loop id="music">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/4/45/Hot_Cross_Buns.mid/Hot_Cross_Buns.mid.mp3">
+</audio>
+
+<script>
+
+// ✅ ORIGINAL POPUP BEHAVIOR RESTORED
+document.addEventListener("DOMContentLoaded", function() {
+  alert("💌 Uh oh the Baddest and Most Finest Cat Mommy just opened up this website...");
+});
+
+// 🌌 Stars
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let stars = [];
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.5,
+    speed: Math.random() * 0.3
+  });
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "white";
+
+  stars.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    s.y -= s.speed;
+    if (s.y < 0) {
+      s.y = canvas.height;
+      s.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ❤️ Mouse hearts
+document.addEventListener("mousemove", e => {
+  const h = document.createElement("div");
+  h.className = "follow-heart";
+  h.style.left = e.clientX + "px";
+  h.style.top = e.clientY + "px";
+  h.innerHTML = "❤️";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 1000);
+});
+
+// 💥 Surprise
+function surprise() {
+  for (let i = 0; i < 50; i++) {
+    const h = document.createElement("div");
+    h.className = "explode";
+    h.style.left = innerWidth/2 + "px";
+    h.style.top = innerHeight/2 + "px";
+    h.innerHTML = "💖";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1000);
+  }
+
+  alert("Te amo Mami. Gracias por ser mi mayor bendicion, y si alguna vez necesitas que papi te cuide en cualquier sentido solo hazmelo saber 😋❤️");
+}
+
+// 💌 Chat
+function startExperience() {
+  const chat = document.getElementById("chat");
+  chat.classList.remove("hidden");
+
+  document.getElementById("music").play().catch(() => {});
+
+  const messages = [
+  "Hey Habibti ❤️",
+  "Life has been brighter since you came into my life...",
+  "Your energy outshines even in the darkest places",
+  "Your beauty is unmatched and unlike any other",
+  "You breathe life into me and make ordinary moments extraordinary",
+  "I'm really blessed that I met you and there isnt't enough or any amount of words to explain how I feel about you",
+  "Thank you for giving so much of yourself every single day",
+  "Not a day goes unnoticed with how much effort you put in",
+  "I care about you deeply and I’ll go through any lengths to make you feel special and see that pretty ass smile",
+  "You've never given up on me and I will never give up on you or us",
+  "Whenever life gets you down and you need a little pick me up this will always be here to cheer you up",
+  "I Love You Sara Kanj Forever & Always💞"
+  ];
+
+  let i = 0;
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.onmouseover = () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  };
+
+  function next() {
+    if (i >= messages.length) {
+      document.getElementById("question").classList.remove("hidden");
+      setTimeout(showMemories, 1000);
+      return;
+    }
+
+    const msg = document.createElement("div");
+    msg.className = "bubble";
+    chat.appendChild(msg);
+
+    let j = 0;
+    function type() {
+      if (j < messages[i].length) {
+        msg.innerHTML = messages[i].substring(0, j++) + "|";
+        setTimeout(type, 35);
+      } else {
+        msg.innerHTML = messages[i];
+        chat.scrollTop = chat.scrollHeight;
+        i++;
+        setTimeout(next, 800);
+      }
+    }
+
+    type();
+  }
+
+  next();
+}
+
+// 💞 Memories (UNCHANGED)
+const memories = [
+  "The day we met 7/23/25 ❤️",
+  "Our first movie together Kpop Demon Hunters",
+  "Our longest call 64hours 35minutes 33seconds",
+  "My first time seeing you ace in Valorant 8/10/25 with Raze ofc 🙄💣💣💣",
+  "Our first i love you 8/1/25 6:26pm ",
+  "When we made our pond in your MC world 8/7/25 you def carried but I helped a bit LOL",
+  "The first time me and you celebrating our kids birthday together Neymar 9/14/25 🐾 Zoe 9/23/25 🐾",
+  "Our first book we read together A Court of Thorns and Roses 📚 also was my very first smut book btw",
+  "Every night when you're at your dorm and before we go to bed we do our daily NYT games which we are Goated af in",
+  "First time seeing you crochet and you went and shown me all the yarn and Neymar went into the depths of that room where it was stored at and you started freaking out",
+  "When we binged watched all the Vacation movies and busted out laughing because of the GPS scenes LMAO",
+  "The day I told you about the hail incident and you just sat there laughing your ass off like yeah yeah hahaha so funny",
+  "The bingo days on roblox and how I was whooping your ass in that one poop game HAHA LOSER",
+  "First time you shown me your journal and seeing you draw the sun tarot card for August from that day forward I just knew your creative mind has no bounds or limitations",
+  "Can I get a box combo no Sweet Tea? LMAO",
+  "The First Sara Cooking show mhm my baby was a chef that day",
+  "The time when Aiya said the same piece of bread you shown the first time was Gas LMAO",
+  "You stole my calculator? YOU THIEF",
+  "When you got your nickname in bonfire SELF DESTRUCT 💣",
+  "When you put me on to watch Texas A&M Volleyball team slam and win the championship like HOLY CINEMA",
+  "When you put me on CAS, Joji, The Marias, Sherine and yk I be stealing every song you play...I MEAN WHAT?? STEALING? I would never",
+  "The discord rewind for the year and it said we were eachothers Sidekick with 5,992 messages sent with 2016 hours in call and yk damn well its like double that now",
+  "Remember No nudes Proctor, man the policemen in that town were so fucking sped weren't they using a leaf blower to find evidence in the snow? LMAO",
+  "After every youtube video we go down into the comments to see other peoples opinions or them saying dumnb shit ",
+  "When you made our hot fictional characters and its us in another universe 12/5/25",
+  "OMG babe remember when I joined that one discord server with you and that one dude and girl and they were on roblox and hearing people try to rizz someone up with their voices LMAO meanwhile I rizzed my girl up with mine ",
+  "Our first anime which was A Whisker Away which was fire",
+  "The day Zoe got into the flour that was left out and you see flour on her paws awwwww she was frfr making biscuits",
+  "When you came across the infamous Torta Truck LMAOOO",
+  "When you take me on HEB runs or any trips to whatever store you had to go to for that day",
+  "The group project where you had to record a presentation and that mf who didn't do nothing and you told him his part and what to say AND HE STILL DIDN'T KNOW WHAT TO SAY OR DO LMFAO",
+  "Every time you get lost into music and start singing its like a Blessing to my ears",
+  "When we talk every car ride from CSTAT to Home and back",
+  "The time we witness Neymar going crazy for that catnip in the fishy toy lmaooo bro was tweakinggggg",
+  "Babe remember when your bluetooth was on and your dad was using your car and he heard me call you babe? FFFFFFFUCK we was both shitting enormous bricks",
+  "My first time seeing you code and you were really good at it so hopefully I make you proud with this Inshallah",
+  "YOU'RE TALKING TO A MARRIED MAN???",
+  "Babe are you proud of me I took off my cross from my GOLD chain LOL man was I excited to tell you just to find out I can't WEAR NEITHER LMFAOOOO",
+  "Every time you screen share on discord so I can be involved with your homework or anything you decide to stream for that day",
+  "Our first time hearing Sebastian at CSTAT",
+  "Your first event at TAMU and you ended up getting every stamp just to get it taken away LOL fucking dickheads 8/21/25",
+  "Your first cut with Bonfire, man when you came back my little Texan Lumberjack was sleepy and exhausted instantly passed out when you hit that bed",
+  "Your first Hackathon where you got randomly grouped up with the most Spedest asians known to man, still can't believe that bitch was trying to compete with you when all you wanted was to have fun and be invloved but oh well your idea slapped and theirs didn't fucking losers",
+  "Remember our first football game we watched together Texas A&M vs Florida and we fucking slammed FL woohoo GIG EM",
+  "The time you were merch/gift shopping for your parents then finding out the gifts you tried to hide your dad already peeked at and didn't even try to make it look like it was untouched LMAO",
+  "ALWAYS ON MY MIND!!!! mhm my fav saying since that day LOL",
+  "When you call me old which is EVERY DAMN DAY",
+  "When you came out of the Mosque after prayer and your first time physically seeing Salamtheaggie on your car recording that day was generational because someone met the most famous Aggie known to man and women so it must've been an honor for him to meet you LMFAO",
+  "The mornings we wake up and I get to see you get prepared for the day and see your beautiful self become even more stunning",
+  "When you turn on cam and show me that the kids are in bed with us and it just gives off the vibe that im there so thank you for that baby truly love my family",
+  "Our first Disney movie NEMO",
+  "When you involve me in your Hijab shopping and I get to pick one for you",
+  "Every call after class especially when you ready to yap about sum bs about the class or someone",
+  "The time you taught me chem while we were doing your chem hw",
+  "The day you got your switch 2 and accessories aww you were so excited to customize it and play ACNH so cute bro",
+  "Anyday or any moment you call me your man infront of everyone shii makes my heart do jumping jacks",
+  "When you added my initial into your Henna design",
+  "That time some girl was trying to talk to me on Val and you started barking to protect whats yours LMAO mine",
+  "When we finished our first LIGHTFALL bingo 12/20/25",
+  "The time you made your parents homemade Bdays cards and took them to their first A&M football game...man we woke up early for those tickets",
+  "When you spray painted your first bonfire helmet 8/28/25",
+  "The day you made our little pikmin charms ❤️💙",
+  "When you put me onto some Goated ass series like Santa Clarita, Bridgerton, A Series Of Unfortunate Events, Dubai Bling, and AlRawabi LMAO",
+  "All the unboxing asmr 24/7 mukbang face reveal livestreams you already know I LIKED COMMENT AND SUBSCRIBE WITH THE NOTIS ON YES MA'AM",
+  "When Zoe tries to eat everything thats her moms food like awww she just trying to indulge with what mama likes",
+  "The day I offically became a HAWK LMAO STFU",
+  "Every time I call you pretty when on cam and you give me the side eyes EVERY MF TIME",
+  "Every time when we leave anywhere we say ONWARDS!!!!!",
+  "When our watery bowls are interlinked with each other and we became shitting twins yayyyy",
+  "Since we met and been together we only slept one night without each other",
+  "The times where we do freaky things and stop in the middle of it and start laughing like yeah we're autistic",
+  "Our first time house hunting and building our dream house on Bloxburg which unfortunately isn't our dream house anymore but the designs and creative ideas you had was fireee then you had some random come out of nowhere to ask you can they build the house for you like who tf are you lil bro",
+  "The first duo games we played together Valorant, Phasmophobia, Minecraft, Peak",
+  "The time I almost drowned from seeing that monster on Dubai Bling LOL",
+  "Our first loophole series on RottenMango which was the d4vd case",
+  "Remember the day when we saw a 🪨 but it was a stuffed 🥕",
+  "Suffering in our first Ramadan together BUT WE DID IT THOUGH",
+  "Our first Iftar meal together which was Taco Bell cravings box 🌮 don't be racist MF",
+  "Your first experience on Call of Duty and you indeed was SLAMMING...kinda LMAO",
+  "At nights when we have the nonstop motor next us when we sleep and Neymar showing up every morning to get your attention and it never fails to work",
+  "When you helped me solve my first Sudoku 🔢✏️",
+  "The day we made it official 12/24/25 ❤️",
+  "Our first New Years together 1/1/26 🎆",
+  "Remember when you laughed at babies with helmets YEAH ME TOO",
+  "Everyday with you is a new memory I cherish, and I look forward to making countless more with you in the near future"
+];
+
+function showMemories() {
+  document.getElementById("memories").classList.remove("hidden");
+
+  let i = 0;
+  function add() {
+    if (i < memories.length) {
+      const d = document.createElement("div");
+      d.className = "memory";
+      d.innerText = memories[i++];
+      document.getElementById("memoryList").appendChild(d);
+      setTimeout(add, 1200);
+    } else {
+      document.getElementById("notes").classList.remove("hidden");
+    }
+  }
+  add();
+}
+
+// 💌 Notes
+function openNote(type) {
+  const text = {
+    sad: "Aw baby pick your head up or your tiara will fall off princess, too pretty to cry and fuck being sad just think of an old joke to tell me LMAO or all the wonderful memories we will make in the future like the barn with all species of animals living there ❤️",
+    miss: "MF I miss you too bring your fine ass here... but frfr if you ever miss me find the sun and squeeze tf out that mf or i am always one phone call away mamas ❤️",
+    happy: "Your smile is the worlds finest treasure, and I hope it never fades beacause this shitty world needs more radiant energy like yours ❤️",
+    angry: "Shit if you're mad im mad too who tf or what we mad at? 😭 after you tell me come here let me fix it ❤️",
+    tired: "Get some rest babygirl, you’ve done enough today. I’m proud of you for putting in your effort for the day and always trying your hardest now its time to relax habibti ❤️"
+  };
+
+  document.getElementById("noteText").innerText = text[type];
+}
+
+function showNotes() {
+  document.getElementById("notes").classList.remove("hidden");
+}
+
+// 😈 YES
+function yes() {
+  document.getElementById("questionText").innerText = "Mhm thats what I thought loser 😜";
+}
+
+// ⏱️ LIVE COUNTERS
+const officialDate = new Date("2025-12-24");
+const metDate = new Date("2025-07-23");
+
+function formatLive(startDate) {
+  let diff = new Date() - startDate;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  diff %= (1000 * 60 * 60 * 24);
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  diff %= (1000 * 60 * 60);
+  const minutes = Math.floor(diff / (1000 * 60));
+  diff %= (1000 * 60);
+  const seconds = Math.floor(diff / 1000);
+
+  return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+setInterval(() => {
+  document.getElementById("timer").innerText =
+    `Since we made it official: ${formatLive(officialDate)} ⌛`;
+
+  document.getElementById("metTimer").innerText =
+    `Since we met: ${formatLive(metDate)} ⌛`;
+}, 1000);
+
+</script>
+
+</body>
+</html>
